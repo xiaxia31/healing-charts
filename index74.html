@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>女性疼痛就医顾虑雷达图</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; height: 100%; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #wrap { width: 100%; height: 470px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="chart" style="width:100%;height:100%;"></div>
+</div>
+<script src="https://cdn.staticfile.org/echarts/5.4.3/echarts.min.js"></script>
+<script>
+var chart = echarts.init(document.getElementById('chart'));
+
+var option = {
+  backgroundColor: 'transparent',
+  tooltip: {
+    trigger: 'item',
+    formatter: function(params) {
+      var res = params.name + '<br/>';
+      params.value.forEach(function(v, i) {
+        res += params.data.indicator[i] + '：' + v + '%<br/>';
+      });
+      return res;
+    }
+  },
+  radar: {
+    indicator: [
+      { name: '认为是正常生理现象\n无需就医', max: 70 },
+      { name: '害怕检查\n害羞尴尬', max: 70 },
+      { name: '就医时间成本高\n流程麻烦', max: 70 },
+      { name: '觉得医院没有\n针对性治疗方案', max: 70 },
+      { name: '担心药物副作用', max: 70 },
+      { name: '经济原因', max: 70 }
+    ],
+    center: ['50%', '52%'],
+    radius: '65%',
+    shape: 'polygon',
+    splitNumber: 4,
+    axisName: {
+      color: '#4a3a50',
+      fontSize: 11,
+      lineHeight: 16
+    },
+    splitLine: {
+      lineStyle: { color: '#d4ccd9', type: 'dashed' }
+    },
+    splitArea: {
+      show: true,
+      areaStyle: {
+        color: ['rgba(242,200,208,0.08)', 'rgba(242,200,208,0.04)', 'rgba(242,200,208,0.08)', 'rgba(242,200,208,0.04)']
+      }
+    },
+    axisLine: {
+      lineStyle: { color: '#d4ccd9' }
+    }
+  },
+  series: [{
+    type: 'radar',
+    symbol: 'circle',
+    symbolSize: 6,
+    itemStyle: { color: '#C87486', borderColor: '#fff', borderWidth: 2 },
+    lineStyle: { color: '#C87486', width: 2.5 },
+    areaStyle: {
+      color: {
+        type: 'radial',
+        x: 0.5, y: 0.5, r: 0.5,
+        colorStops: [
+          { offset: 0, color: 'rgba(200,116,134,0.1)' },
+          { offset: 1, color: 'rgba(200,116,134,0.35)' }
+        ]
+      }
+    },
+    emphasis: {
+      itemStyle: { shadowBlur: 10, shadowColor: 'rgba(200,116,134,0.5)' },
+      areaStyle: { opacity: 0.5 }
+    },
+    label: {
+      show: true,
+      formatter: function(params) {
+        return params.value + '%';
+      },
+      fontSize: 11,
+      fontWeight: '600',
+      color: '#C87486'
+    },
+    data: [{
+      value: [65.47, 53.15, 50.45, 42.34, 45.35, 37.84],
+      name: '就医顾虑占比',
+      indicator: ['认为是正常生理现象，无需就医', '害怕检查、害羞尴尬', '就医时间成本高、流程麻烦', '觉得医院没有针对性治疗方案', '担心药物副作用', '经济原因']
+    }]
+  }]
+};
+
+chart.setOption(option);
+window.addEventListener('resize', function(){ chart.resize(); });
+</script>
+</body>
+</html>
