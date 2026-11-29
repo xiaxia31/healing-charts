@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>女性疼痛认知调查</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; height: 100%; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #wrap { width: 100%; height: 500px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="chart" style="width:100%;height:100%;"></div>
+</div>
+<script src="https://cdn.staticfile.org/echarts/5.4.3/echarts.min.js"></script>
+<script>
+var chart = echarts.init(document.getElementById('chart'));
+
+var categories = [
+  '痛经是正常生理现象，忍忍就好',
+  '经期偏头痛只是普通头疼，不用治疗',
+  '女性疼痛不适合经常吃药，会伤身、上瘾',
+  '女性疼痛问题就医显得小题大做',
+  '慢性女性疼痛无法根治，没必要检查'
+];
+
+var option = {
+  backgroundColor: 'transparent',
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    formatter: function(params) {
+      var res = params[0].name + '<br/>';
+      params.forEach(function(item) {
+        if (item.value) {
+          res += item.marker + ' ' + item.seriesName + '：' + item.value + '%<br/>';
+        }
+      });
+      return res;
+    }
+  },
+  legend: {
+    data: ['非常认同', '比较认同', '一般认同', '不太认同', '非常不认同'],
+    top: 10,
+    icon: 'roundRect',
+    itemWidth: 14,
+    itemHeight: 10,
+    itemGap: 16,
+    textStyle: { color: '#4a3a50', fontSize: 11 }
+  },
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '3%',
+    top: '12%',
+    containLabel: true
+  },
+  xAxis: {
+    type: 'value',
+    max: 100,
+    axisTick: { show: false },
+    axisLine: { show: false },
+    splitLine: { lineStyle: { color: '#ece7f0', type: 'dashed' } },
+    axisLabel: { color: '#665570', fontSize: 11, formatter: '{value}%' }
+  },
+  yAxis: {
+    type: 'category',
+    data: categories,
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: '#d4ccd9' } },
+    axisLabel: { color: '#4a3a50', fontSize: 11, interval: 0 }
+  },
+  series: [
+    {
+      name: '非常认同',
+      type: 'bar',
+      stack: 'total',
+      barWidth: '55%',
+      itemStyle: { color: '#C87486', borderRadius: [0, 0, 0, 0] },
+      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(200,116,134,0.4)' } },
+      label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: '600' },
+      data: [8.11, 10.81, 7.51, 9.31, 6.91]
+    },
+    {
+      name: '比较认同',
+      type: 'bar',
+      stack: 'total',
+      barWidth: '55%',
+      itemStyle: { color: '#8C6B94' },
+      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(140,107,148,0.4)' } },
+      label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: '600' },
+      data: [9.31, 4.20, 12.31, 6.91, 11.11]
+    },
+    {
+      name: '一般认同',
+      type: 'bar',
+      stack: 'total',
+      barWidth: '55%',
+      itemStyle: { color: '#B4A0C8' },
+      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(180,160,200,0.4)' } },
+      label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: '600' },
+      data: [12.61, 14.11, 8.11, 9.61, 16.52]
+    },
+    {
+      name: '不太认同',
+      type: 'bar',
+      stack: 'total',
+      barWidth: '55%',
+      itemStyle: { color: '#E88A9A' },
+      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(232,138,154,0.4)' } },
+      label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#fff', fontWeight: '600' },
+      data: [35.74, 24.62, 40.54, 42.64, 25.23]
+    },
+    {
+      name: '非常不认同',
+      type: 'bar',
+      stack: 'total',
+      barWidth: '55%',
+      itemStyle: { color: '#D1C2E0', borderRadius: [0, 4, 4, 0] },
+      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(209,194,224,0.5)' } },
+      label: { show: true, position: 'inside', formatter: '{c}%', fontSize: 10, color: '#4a3a50', fontWeight: '600' },
+      data: [34.23, 46.25, 31.53, 31.53, 40.24]
+    }
+  ]
+};
+
+chart.setOption(option);
+window.addEventListener('resize', function(){ chart.resize(); });
+</script>
+</body>
+</html>
